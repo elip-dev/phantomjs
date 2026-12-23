@@ -1674,6 +1674,10 @@ static QSysInfo::MacVersion macVersion()
 {
 #if !defined(Q_OS_IOS)
     SInt32 gestalt_version;
+    // Since macOS 11 the major number changes and the minor restarts at 0 (26.5 would read as "10.5",
+    // 26.0 as "10.0"). Report those as newer than every version this Qt knows.
+    if (Gestalt(gestaltSystemVersionMajor, &gestalt_version) == noErr && gestalt_version > 10)
+        return QSysInfo::MacVersion(QSysInfo::MV_10_10 + 1);
     if (Gestalt(gestaltSystemVersionMinor, &gestalt_version) == noErr) {
         // add 2 because OS X 10.0 is 0x02 in the enum
         return QSysInfo::MacVersion(gestalt_version + 2);

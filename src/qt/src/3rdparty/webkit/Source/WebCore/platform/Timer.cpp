@@ -119,7 +119,8 @@ inline bool operator<(const TimerHeapElement& a, const TimerHeapElement& b)
 
 // Class to represent iterators in the heap when calling the standard library heap algorithms.
 // Returns TimerHeapElement for elements in the heap rather than the TimerBase pointers themselves.
-class TimerHeapIterator : public iterator<random_access_iterator_tag, TimerHeapElement, int> {
+// operator* returns the proxy by value, so the proxy is also the "reference" type; libc++ checks that they match.
+class TimerHeapIterator : public iterator<random_access_iterator_tag, TimerHeapElement, int, TimerHeapElement*, TimerHeapElement> {
 public:
     TimerHeapIterator() : m_index(-1) { }
     TimerHeapIterator(int i) : m_index(i) { checkConsistency(); }

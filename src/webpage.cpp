@@ -902,9 +902,11 @@ bool WebPage::render(const QString &fileName, const QVariantMap &option)
     else{
         QImage rawPageRendering = renderImage();
 
+        // The bytes must outlive the save() call: a pointer into a temporary QByteArray was used after free.
+        const QByteArray formatBytes = format.toUtf8();
         const char *f = 0; // 0 is QImage#save default
         if( format != "" ){
-            f = format.toUtf8().constData();
+            f = formatBytes.constData();
         }
 
         retval = rawPageRendering.save(outFileName, f, quality);

@@ -73,6 +73,9 @@
 **
 ****************************************************************************/
 
+// AssertMacros.h only defines require_action() etc. without underscores on request (10.13+ SDK)
+#define __ASSERT_MACROS_DEFINE_VERSIONS_WITHOUT_UNDERSCORES 1
+
 #include <private/qcore_mac_p.h>
 #include <qaction.h>
 #include <qwidget.h>

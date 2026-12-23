@@ -1,7 +1,7 @@
 > ## PhantomJS 1.9.8 for current Macs (64-bit)
 >
 > This is an unofficial fork. The official 1.9.8 for macOS is a 32-bit program, and no Mac on macOS 10.15 or later can
-> run it (`bad CPU type in executable`). This branch builds the same 1.9.8 as a 64-bit program. It runs on Apple
+> run it (`bad CPU type in executable`, or `spawn Unknown system error -86` from Node.js). This branch builds the same 1.9.8 as a 64-bit program. It runs on Apple
 > silicon through Rosetta 2.
 >
 > - **Download:** [releases](https://github.com/elip-dev/phantomjs/releases/tag/v1.9.8-macos-x86_64)

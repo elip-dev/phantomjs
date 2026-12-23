@@ -1,7 +1,8 @@
 # PhantomJS 1.9.8 for current Macs (64-bit)
 
 The official macOS build of PhantomJS 1.9.8 is a 32-bit (i386) program. macOS 10.15 and later cannot run
-those, and Rosetta 2 does not help: it only translates 64-bit Intel programs. You get `bad CPU type in executable`.
+those, and Rosetta 2 does not help: it only translates 64-bit Intel programs. You get `bad CPU type in executable`,
+or `spawn Unknown system error -86` from Node.js.
 
 This branch is the 1.9.8 source with the changes needed to build it as a 64-bit Intel (x86_64) program.
 It runs on Apple silicon through Rosetta 2. It is still 1.9.8, with the same bundled Qt 4.8.4 and
@@ -44,6 +45,13 @@ npm install phantomjs@1.9.20
 
 If it is already installed, delete `node_modules/phantomjs` and install again. The package remembers the full
 path of the program, so keep the folder where it is.
+
+Some packages ask for an older `phantomjs`. `mocha-phantomjs` 4.1.0 asks for 1.9.7, which does not accept a 1.9.8
+program, and its own download is gone. Pin it in your `package.json` (npm 8.3 or later), then install again:
+
+```json
+"overrides": { "phantomjs": "1.9.20" }
+```
 
 ### With `html-pdf`
 

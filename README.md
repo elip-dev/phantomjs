@@ -1,3 +1,15 @@
+> ## PhantomJS 1.9.8 for current Macs (64-bit)
+>
+> This is an unofficial fork. The official 1.9.8 for macOS is a 32-bit program, and no Mac on macOS 10.15 or later can
+> run it (`bad CPU type in executable`). This branch builds the same 1.9.8 as a 64-bit program. It runs on Apple
+> silicon through Rosetta 2.
+>
+> - **Download:** [releases](https://github.com/elip-dev/phantomjs/releases/tag/v1.9.8-macos-x86_64)
+> - **Install, build it yourself, what was changed and why, known limits:** [MACOS-X86_64.md](MACOS-X86_64.md)
+>
+> PhantomJS is no longer developed and its browser engine is from 2011, so only open pages you trust. For new projects,
+> use a maintained headless browser such as Playwright or Puppeteer. The original README follows.
+
 # [PhantomJS](http://phantomjs.org) - Scriptable Headless WebKit
 
 PhantomJS ([www.phantomjs.org](http://phantomjs.org)) is a headless WebKit scriptable with JavaScript or CoffeeScript. It is used by hundreds of [developers](https://github.com/ariya/phantomjs/wiki/Buzz) and dozens of [organizations](https://github.com/ariya/phantomjs/wiki/Users) for web-related development workflow.

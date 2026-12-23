@@ -55,3 +55,7 @@ tools/dump_syms.app/
 [Dd]ebug*/
 [Rr]elease/
 bin/
+
+# build-macos-x86_64.sh
+/openssl-build/
+/build.log
